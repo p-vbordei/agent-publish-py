@@ -4,6 +4,7 @@ from .changelog import ChangelogError, extract_section
 from .config import (
     GithubReleaseRegistry,
     NpmRegistry,
+    PackageSpec,
     PublishConfig,
     PublishConfigError,
     RegistrySpec,
@@ -26,6 +27,7 @@ __all__ = [
     "extract_section",
     "GithubReleaseRegistry",
     "NpmRegistry",
+    "PackageSpec",
     "PublishConfig",
     "PublishConfigError",
     "RegistrySpec",
