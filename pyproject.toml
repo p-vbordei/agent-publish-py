@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-publish"
+version = "0.1.0"
+description = "One-shot multi-registry release publisher for OSS packages (Python port of @p-vbordei/agent-publish)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Vlad Bordei", email = "bordeivlad@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["agent", "publish", "npm", "github-release", "release", "jcs"]
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+dependencies = [
+  "pyyaml>=6.0",
+  "jcs>=0.2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+agent-publish = "agent_publish.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/p-vbordei/agent-publish-py"
+Reference = "https://github.com/p-vbordei/agent-publish"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_publish"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
